@@ -1,0 +1,262 @@
+:root {
+  --ink: #25243a;
+  --muted: #77758a;
+  --purple: #6856d9;
+  --purple-dark: #5543c2;
+  --lavender: #f1efff;
+  --line: #deddea;
+  --white: #ffffff;
+  --background: #f7f7fb;
+  --danger: #c83b55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(104, 86, 217, 0.08), transparent 24rem),
+    var(--background);
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.calculator {
+  width: min(100%, 520px);
+  padding: 36px;
+  border: 1px solid rgba(222, 221, 234, 0.85);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 55px rgba(67, 58, 115, 0.12);
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.calendar-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  color: var(--purple);
+  background: var(--lavender);
+}
+
+.calendar-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 6vw, 2rem);
+  line-height: 1.15;
+}
+
+form label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.date-field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.date-field input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(104, 86, 217, 0.12);
+}
+
+.error-message {
+  min-height: 21px;
+  margin: 7px 0 8px;
+  color: var(--danger);
+  font-size: 0.84rem;
+}
+
+button {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--purple);
+  color: var(--white);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(104, 86, 217, 0.22);
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+button:hover {
+  background: var(--purple-dark);
+  box-shadow: 0 12px 28px rgba(104, 86, 217, 0.28);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.result {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  animation: reveal 280ms ease-out;
+}
+
+.result[hidden] {
+  display: none;
+}
+
+.result-label {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.age-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  border: 1px solid #ebe9f3;
+  border-radius: 14px;
+  background: #fafafe;
+}
+
+.age-item strong {
+  color: var(--purple);
+  font-size: clamp(1.65rem, 8vw, 2.15rem);
+  line-height: 1;
+}
+
+.age-item span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.birthday-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 14px;
+  padding: 15px;
+  border-radius: 14px;
+  background: var(--lavender);
+}
+
+.gift-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--white);
+  font-size: 1.35rem;
+}
+
+.birthday-card div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.birthday-card p {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.birthday-card strong {
+  font-size: 0.96rem;
+}
+
+.birthday-card span:last-child {
+  margin-top: 2px;
+  color: var(--purple-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-shell {
+    align-items: start;
+    padding: 16px;
+  }
+
+  .calculator {
+    margin-top: 12px;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+}

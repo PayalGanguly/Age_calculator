@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate your exact age and find out when your next birthday will be."
+    />
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="calculator" aria-labelledby="calculator-title">
+        <header class="calculator-header">
+          <span class="calendar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 2v3M17 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+              <path d="m8.5 15 2 2 5-5" />
+            </svg>
+          </span>
+          <div>
+            <p class="eyebrow">Birthday finder</p>
+            <h1 id="calculator-title">Age Calculator</h1>
+          </div>
+        </header>
+
+        <form id="age-form" novalidate>
+          <label for="birth-date">Date of birth</label>
+          <div class="date-field">
+            <input
+              id="birth-date"
+              name="birth-date"
+              type="date"
+              required
+              aria-describedby="date-error"
+            />
+          </div>
+          <p id="date-error" class="error-message" role="alert"></p>
+          <button type="submit">Calculate my age</button>
+        </form>
+
+        <section id="result" class="result" aria-live="polite" hidden>
+          <p class="result-label">Your exact age</p>
+          <div class="age-grid">
+            <div class="age-item">
+              <strong id="years">0</strong>
+              <span>Years</span>
+            </div>
+            <div class="age-item">
+              <strong id="months">0</strong>
+              <span>Months</span>
+            </div>
+            <div class="age-item">
+              <strong id="days">0</strong>
+              <span>Days</span>
+            </div>
+          </div>
+
+          <div class="birthday-card">
+            <span class="gift-icon" aria-hidden="true">🎂</span>
+            <div>
+              <p id="birthday-heading">Upcoming birthday</p>
+              <strong id="birthday-date"></strong>
+              <span id="birthday-weekday"></span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
