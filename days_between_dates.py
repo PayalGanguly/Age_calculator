@@ -53,7 +53,7 @@ def main() -> None:
         birth_date = read_date("Enter your birth date (YYYY-MM-DD): ")
         if birth_date <= today:
             break
-        print("Birth date cannot be in the future.")
+        print("Birth date cannot be in the future..")
 
     years, months, days = calculate_age(birth_date, today)
 
