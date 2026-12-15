@@ -27,6 +27,21 @@
         </header>
 
         <form id="age-form" novalidate>
+          <label for="name">Your name</label>
+          <div class="date-field">
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="60"
+              placeholder="What should we call you?"
+              required
+              aria-describedby="name-error"
+            />
+          </div>
+          <p id="name-error" class="error-message" role="alert"></p>
+
           <label for="birth-date">Date of birth</label>
           <div class="date-field">
             <input
@@ -42,6 +57,7 @@
         </form>
 
         <section id="result" class="result" aria-live="polite" hidden>
+          <h2 id="greeting" class="greeting"></h2>
           <p class="result-label">Your exact age</p>
           <div class="age-grid">
             <div class="age-item">
@@ -66,6 +82,10 @@
               <span id="birthday-weekday"></span>
             </div>
           </div>
+
+          <p id="countdown" class="countdown"></p>
+          <div id="birthday-art" class="birthday-art" aria-hidden="true"></div>
+          <blockquote id="birthday-quote" class="birthday-quote"></blockquote>
         </section>
       </section>
     </main>

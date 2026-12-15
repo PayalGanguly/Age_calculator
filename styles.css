@@ -91,6 +91,10 @@ form label {
   font-weight: 750;
 }
 
+.date-field {
+  margin-bottom: 0;
+}
+
 .date-field input {
   width: 100%;
   height: 52px;
@@ -159,6 +163,13 @@ button:active {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.greeting {
+  margin: 0 0 18px;
+  color: var(--purple-dark);
+  font-size: 1.25rem;
+  text-align: center;
 }
 
 .age-grid {
@@ -235,6 +246,44 @@ button:active {
   color: var(--purple-dark);
   font-size: 0.82rem;
   font-weight: 800;
+}
+
+.countdown {
+  margin: 15px 0 0;
+  padding: 12px;
+  border: 1px solid #ebe9f3;
+  border-radius: 12px;
+  background: #fafafe;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.countdown strong {
+  color: var(--purple-dark);
+}
+
+.birthday-art {
+  display: grid;
+  place-items: center;
+  margin: 18px auto 8px;
+}
+
+.birthday-art svg {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+}
+
+.birthday-quote {
+  margin: 10px 0 0;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.55;
+  text-align: center;
 }
 
 @keyframes reveal {
