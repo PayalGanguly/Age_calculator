@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Calculate your exact age and find out when your next birthday will be."
+      content="Calculate your age, see your lifetime totals, and find out when your next birthday will be."
     />
     <title>Age Calculator</title>
     <link rel="stylesheet" href="styles.css" />
@@ -56,8 +56,8 @@
           <button type="submit">Calculate my age</button>
         </form>
 
-        <section id="result" class="result" aria-live="polite" hidden>
-          <h2 id="greeting" class="greeting"></h2>
+        <section id="result" class="result" hidden>
+          <h2 id="greeting" class="greeting" aria-live="polite"></h2>
           <p class="result-label">Your exact age</p>
           <div class="age-grid">
             <div class="age-item">
@@ -74,6 +74,20 @@
             </div>
           </div>
 
+          <section class="lifetime-box" aria-labelledby="lifetime-title">
+            <h3 id="lifetime-title">Your age in numbers</h3>
+            <div class="lifetime-grid">
+              <div class="lifetime-item"><strong id="total-years">0</strong><span>Total years</span></div>
+              <div class="lifetime-item"><strong id="total-months">0</strong><span>Total months</span></div>
+              <div class="lifetime-item"><strong id="total-weeks">0</strong><span>Total weeks</span></div>
+              <div class="lifetime-item"><strong id="total-days">0</strong><span>Total days</span></div>
+              <div class="lifetime-item"><strong id="total-hours">0</strong><span>Total hours</span></div>
+              <div class="lifetime-item"><strong id="total-minutes">0</strong><span>Total minutes</span></div>
+              <div class="lifetime-item"><strong id="total-seconds">0</strong><span>Total seconds</span></div>
+            </div>
+            <p class="lifetime-note">Year and month totals are completed calendar units. Clock totals start at midnight on your birth date.</p>
+          </section>
+
           <div class="birthday-card">
             <span class="gift-icon" aria-hidden="true">🎂</span>
             <div>
@@ -82,10 +96,25 @@
               <span id="birthday-weekday"></span>
             </div>
           </div>
-
           <p id="countdown" class="countdown"></p>
           <div id="birthday-art" class="birthday-art" aria-hidden="true"></div>
           <blockquote id="birthday-quote" class="birthday-quote"></blockquote>
+
+          <section class="extra-info" aria-labelledby="fun-facts-title">
+            <h3 id="fun-facts-title">A few fun facts</h3>
+            <ul id="fun-facts" class="info-list"></ul>
+          </section>
+
+          <section class="extra-info health-info" aria-labelledby="health-tips-title">
+            <h3 id="health-tips-title">Healthy habits to celebrate</h3>
+            <ul class="info-list">
+              <li>Make regular movement part of your routine in a way you enjoy.</li>
+              <li>Keep a steady sleep routine and make time to rest.</li>
+              <li>Choose a variety of nourishing foods and drink water regularly.</li>
+              <li>Ask a health professional about preventive care that fits your needs.</li>
+            </ul>
+            <p class="health-note">These are general wellness ideas, not personalized medical advice.</p>
+          </section>
         </section>
       </section>
     </main>

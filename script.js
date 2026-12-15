@@ -5,9 +5,8 @@ const nameError = document.querySelector("#name-error");
 const dateError = document.querySelector("#date-error");
 const result = document.querySelector("#result");
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-dateInput.max = toInputDate(today);
+let statsTimer = null;
+dateInput.max = toInputDate(getToday());
 
 const birthdayScenes = [
   {
@@ -56,20 +55,27 @@ form.addEventListener("submit", (event) => {
   showError(dateError, dateInput, value ? "" : "Please enter your date of birth.");
 
   if (!name || !value) {
-    result.hidden = true;
+    hideResult();
     return;
   }
 
+  const today = getToday();
   const birthDate = parseLocalDate(value);
   if (birthDate > today) {
     showError(dateError, dateInput, "Birth date cannot be in the future.");
-    result.hidden = true;
+    hideResult();
     return;
   }
 
   const age = calculateAge(birthDate, today);
-  showResult(name, age, birthDate);
+  showResult(name, age, birthDate, today);
 });
+
+function getToday() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today;
+}
 
 function parseLocalDate(value) {
   const [year, month, day] = value.split("-").map(Number);
@@ -136,6 +142,21 @@ function calculateCountdown(startDate, targetDate) {
   return { months, days };
 }
 
+function countLeapDays(birthDate, currentDate) {
+  let leapDays = 0;
+  for (let year = birthDate.getFullYear(); year <= currentDate.getFullYear(); year += 1) {
+    const leapDay = new Date(year, 1, 29);
+    if (
+      leapDay.getMonth() === 1 &&
+      leapDay >= birthDate &&
+      leapDay <= currentDate
+    ) {
+      leapDays += 1;
+    }
+  }
+  return leapDays;
+}
+
 function formatDuration(months, days) {
   const parts = [];
   if (months > 0) {
@@ -147,15 +168,55 @@ function formatDuration(months, days) {
   return parts.join(" and ");
 }
 
-function showResult(name, age, birthDate) {
+function updateLifetimeStats(birthDate, age, now) {
+  const elapsedMilliseconds = Math.max(0, now.getTime() - birthDate.getTime());
+  const totalSeconds = Math.floor(elapsedMilliseconds / 1000);
+  const totalDays = Math.floor(elapsedMilliseconds / (24 * 60 * 60 * 1000));
+  const totalWeeks = Math.floor(totalDays / 7);
+  const values = {
+    "total-years": age.years,
+    "total-months": age.years * 12 + age.months,
+    "total-weeks": totalWeeks,
+    "total-days": totalDays,
+    "total-hours": Math.floor(totalSeconds / 3600),
+    "total-minutes": Math.floor(totalSeconds / 60),
+    "total-seconds": totalSeconds,
+  };
+
+  for (const [id, value] of Object.entries(values)) {
+    document.querySelector(`#${id}`).textContent = value.toLocaleString();
+  }
+}
+
+function updateFunFacts(age, totalDays, birthDate, currentDate) {
+  const totalWeeks = Math.floor(totalDays / 7);
+  const leapDays = countLeapDays(birthDate, currentDate);
+  const tripsAroundSun =
+    age.years === 0
+      ? "Your first trip around the Sun is underway."
+      : `You have completed about ${age.years} trip${age.years === 1 ? "" : "s"} around the Sun.`;
+  const facts = [
+    tripsAroundSun,
+    `You have lived through ${totalWeeks.toLocaleString()} full weeks.`,
+    `You have experienced ${leapDays} leap day${leapDays === 1 ? "" : "s"} since your birth.`,
+  ];
+  const factsList = document.querySelector("#fun-facts");
+  factsList.replaceChildren(...facts.map((fact) => {
+    const item = document.createElement("li");
+    item.textContent = fact;
+    return item;
+  }));
+}
+
+function showResult(name, age, birthDate, currentDate) {
   document.querySelector("#greeting").textContent = `Here you go, ${name}!`;
   document.querySelector("#years").textContent = age.years;
   document.querySelector("#months").textContent = age.months;
   document.querySelector("#days").textContent = age.days;
 
-  let nextBirthday = getBirthday(birthDate, today.getFullYear());
-  if (nextBirthday < today) {
-    nextBirthday = getBirthday(birthDate, today.getFullYear() + 1);
+  let nextBirthday = getBirthday(birthDate, currentDate.getFullYear());
+  if (nextBirthday < currentDate) {
+    nextBirthday = getBirthday(birthDate, currentDate.getFullYear() + 1);
   }
 
   const birthdayHeading = document.querySelector("#birthday-heading");
@@ -163,7 +224,7 @@ function showResult(name, age, birthDate) {
   const birthdayWeekday = document.querySelector("#birthday-weekday");
   const countdown = document.querySelector("#countdown");
 
-  if (nextBirthday.getTime() === today.getTime()) {
+  if (nextBirthday.getTime() === currentDate.getTime()) {
     birthdayHeading.textContent = "Birthday status";
     birthdayDate.textContent = "Today is your birthday!";
     birthdayWeekday.textContent = "Make it a wonderful day";
@@ -179,7 +240,7 @@ function showResult(name, age, birthDate) {
       weekday: "long",
     });
 
-    const timeLeft = calculateCountdown(today, nextBirthday);
+    const timeLeft = calculateCountdown(currentDate, nextBirthday);
     const timeLeftText = document.createElement("strong");
     timeLeftText.textContent = formatDuration(timeLeft.months, timeLeft.days);
     countdown.replaceChildren(
@@ -193,6 +254,32 @@ function showResult(name, age, birthDate) {
   document.querySelector("#birthday-art").innerHTML = scene.image;
   document.querySelector("#birthday-quote").textContent = `“${scene.quote}”`;
   result.hidden = false;
+
+  if (statsTimer !== null) {
+    clearInterval(statsTimer);
+  }
+
+  const updateStats = () => {
+    const now = new Date();
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+    const currentAge = calculateAge(birthDate, today);
+    updateLifetimeStats(birthDate, currentAge, now);
+  };
+
+  updateStats();
+  statsTimer = setInterval(updateStats, 1000);
+
+  const totalDays = Math.floor((currentDate - birthDate) / (24 * 60 * 60 * 1000));
+  updateFunFacts(age, totalDays, birthDate, currentDate);
+}
+
+function hideResult() {
+  result.hidden = true;
+  if (statsTimer !== null) {
+    clearInterval(statsTimer);
+    statsTimer = null;
+  }
 }
 
 function showError(errorElement, inputElement, message) {
